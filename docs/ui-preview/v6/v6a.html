@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{font-family:"Noto Sans CJK SC","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;}
+.phone{width:390px;height:844px;position:relative;overflow:hidden;}
+
+body{background:#0b0c0e;}
+.a{width:390px;height:844px;background:#E8E8EA;color:#19191B;padding:20px 18px 0;position:relative;overflow:hidden;}
+.a h1{font-size:30px;font-weight:800;letter-spacing:-.4px;}
+.a .sub{font-size:13px;color:#6C6C74;margin-top:4px;}
+.a .numcard{margin-top:16px;background:linear-gradient(180deg,#F8F8F9,#ECECEE);border:1px solid rgba(0,0,0,.10);border-radius:24px;padding:18px 20px;
+  box-shadow:inset 0 1px 0 #fffffff2, 0 2px 5px -2px #0000001f, 0 8px 20px -10px #00000026;}
+.a .num{font-size:46px;font-weight:800;letter-spacing:-1px;}
+.a .lbl{font-size:12.5px;color:#6C6C74;margin-top:2px;}
+.a .btns{display:flex;gap:10px;margin-top:16px;}
+.k{flex:1;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;cursor:pointer;position:relative;}
+.k.primary{background:linear-gradient(180deg,#f8f8f9,#e9e9eb);border:1px solid #0000001f;
+  box-shadow:inset 0 1px 0 #fffffff2, inset 0 -1px 0 #00000006, 0 1px 2px #0000000f, 0 2px 5px -2px #0000001f;}
+.k.primary::before{content:"";position:absolute;inset:1px;border-radius:11px;background:linear-gradient(180deg,#ffffffd9,#fff0 45%);pointer-events:none;}
+.k.down{transform:translateY(1.5px);background:linear-gradient(180deg,#e6e6e8,#ededee);
+  box-shadow:inset 0 1px 2px #0000001f, 0 1px 0 #ffffffe6;}
+.k.dark{background:linear-gradient(180deg,#2a2a2c,#1b1b1d);color:#fff;border:1px solid #08080a;
+  box-shadow:inset 0 1px 0 #ffffff42, 0 1px 2px #0003, 0 3px 8px -2px #00000047;}
+.a .card{margin-top:14px;background:linear-gradient(180deg,#F6F6F7,#EFEFF1);border:1px solid rgba(0,0,0,.08);border-radius:24px;padding:6px 16px;
+  box-shadow:inset 0 1px 0 #fffffff2, 0 2px 6px -2px #0000001f;}
+.a .row{display:flex;align-items:center;gap:10px;min-height:54px;font-size:15px;}
+.a .row+.row{border-top:1px solid rgba(0,0,0,.06);}
+.a .row .ic{width:22px;text-align:center;color:#6C6C74;}
+.a .row .val{margin-left:auto;font-size:13px;color:#6C6C74;}
+.a .bubbles{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
+.bub{max-width:78%;padding:10px 14px;border-radius:18px;font-size:13.5px;line-height:1.45;}
+.bub.them{align-self:flex-start;background:linear-gradient(180deg,#fff,#f2f3f5);border:1px solid rgba(15,23,42,.14);
+  box-shadow:inset 0 2px 0 #fff, inset 0 -2px 0 rgba(15,23,42,.06), 0 2px 4px rgba(15,23,42,.06), 0 8px 18px -8px rgba(15,23,42,.18);}
+.bub.me{align-self:flex-end;color:#fff;background:linear-gradient(180deg,#485164,#273042);border:1px solid #12161f;
+  box-shadow:inset 0 2px 0 #ffffff2e, inset 0 2px 6px #ffffff14, inset 0 -2px 0 #00000038, 0 2px 4px rgba(15,23,42,.18), 0 10px 22px -8px rgba(15,23,42,.36);}
+.a .ring{position:absolute;right:18px;top:64px;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle, rgba(255,175,60,0) 40%, rgba(255,175,60,.45) 62%, rgba(255,140,50,0) 72%);
+  border:2px solid rgba(255,160,70,.5);filter:blur(.4px);}
+.a .nav{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:999px;
+  background:linear-gradient(180deg,#F6F6F7,#E9E9EB);border:1px solid #0000001f;
+  box-shadow:inset 0 1px 0 #fffffff2, 0 1px 2px #0000000f, 0 3px 8px -2px #00000026;}
+.a .nav .ni{width:48px;height:44px;border-radius:999px;display:grid;place-items:center;color:#7A7A82;font-size:17px;}
+.a .nav .ni.on{background:linear-gradient(180deg,#2a2a2c,#1b1b1d);color:#fff;box-shadow:inset 0 1px 0 #ffffff42, 0 2px 6px -2px #00000047;}
+</style></head><body>
+<div class="a">
+  <div class="ring"></div>
+  <h1>EchoReply</h1>
+  <div class="sub">拟物质感 · 五层材质按键</div>
+  <div class="numcard"><div class="num">12</div><div class="lbl">今日回复 / 次</div></div>
+  <div class="btns">
+    <div class="k primary">去试答</div>
+    <div class="k down">按下</div>
+    <div class="k dark">配置</div>
+  </div>
+  <div class="bubbles">
+    <div class="bub them">今天好累啊，不想上班了……</div>
+    <div class="bub me">辛苦了，今天先好好休息吧。</div>
+  </div>
+  <div class="card">
+    <div class="row"><div class="ic">◉</div><div>模型</div><div class="val">deepseek-chat</div></div>
+    <div class="row"><div class="ic">✎</div><div>语气</div><div class="val">简洁</div></div>
+    <div class="row"><div class="ic">⚙</div><div>设置</div><div class="val">›</div></div>
+  </div>
+  <div class="nav"><div class="ni on">◈</div><div class="ni">✎</div><div class="ni">◉</div><div class="ni">⚙</div></div>
+</div>
+</body></html>

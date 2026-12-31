@@ -1,0 +1,6 @@
+id=echoreply_keepalive
+name=EchoReply 开机自动授权
+version=1.0
+versionCode=1
+author=EchoReply
+description=开机自动为宿主应用与 EchoReply 配置省电白名单、后台运行权限，并把 EchoReply 的通知监听与无障碍服务写入系统设置（可随时在系统设置中关闭）。

@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{font-family:"Noto Sans CJK SC","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;}
+.phone{width:390px;height:844px;position:relative;overflow:hidden;}
+
+body{background:#0b0c0e;}
+.a{background:#F2F2F7;color:#000;padding:0 0 0;height:100%;display:flex;flex-direction:column;}
+.a .nav{padding:54px 16px 4px;display:flex;align-items:center;justify-content:space-between;}
+.a .nav .back{color:#007AFF;font-size:16px;display:flex;align-items:center;gap:2px;}
+.a .nav .r{color:#007AFF;font-size:16px;}
+.a .big{padding:2px 16px 8px;font-size:34px;font-weight:800;letter-spacing:-.6px;}
+.a .seg{margin:4px 16px 10px;display:flex;background:#E3E3E8;border-radius:9px;padding:2px;}
+.a .seg div{flex:1;text-align:center;font-size:13px;font-weight:600;padding:6px 0;border-radius:7px;color:#3C3C43;}
+.a .seg .on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);}
+.a .list{margin:0 16px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 0 0 .5px rgba(0,0,0,.04);}
+.a .row{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:60px;}
+.a .row+.row{box-shadow:inset 0 .5px 0 #C6C6C8;}
+.a .tile{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:18px;flex:none;}
+.a .tt{font-size:17px;font-weight:500;}
+.a .ts{font-size:13px;color:#8E8E93;margin-top:1px;}
+.a .ch{margin-left:auto;color:#C7C7CC;font-size:18px;}
+.a .sec{padding:16px 20px 6px;font-size:13px;color:#6C6C70;text-transform:uppercase;letter-spacing:.3px;}
+.a .tabbar{margin-top:auto;height:84px;background:rgba(249,249,249,.94);backdrop-filter:blur(20px);border-top:.5px solid #C6C6C8;
+  display:flex;align-items:flex-start;justify-content:space-around;padding-top:8px;}
+.a .ti{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#8E8E93;position:relative;width:70px;}
+.a .ti .ic{font-size:20px;}
+.a .ti.on{color:#007AFF;}
+.a .ti.on .cap{position:absolute;top:-4px;width:60px;height:30px;border-radius:999px;background:rgba(0,122,255,.12);}
+/* 详情页 */
+.a .detail{display:none;}
+.d .nav{padding:54px 16px 4px;display:flex;align-items:center;gap:6px;color:#007AFF;font-size:16px;}
+.d .big{padding:2px 16px 10px;font-size:34px;font-weight:800;letter-spacing:-.6px;line-height:1.12;}
+.d .hero{margin:4px 16px 12px;height:150px;border-radius:16px;background:linear-gradient(135deg,#5B8DEF,#8E6CF0 55%,#F07A8E);display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:700;}
+.d .card{margin:0 16px 10px;background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 0 0 .5px rgba(0,0,0,.04);}
+.d .card .k{font-size:13px;color:#8E8E93;}
+.d .card .v{font-size:26px;font-weight:800;margin-top:2px;}
+.d .p{margin:0 16px;font-size:15px;color:#3C3C43;line-height:1.65;}
+.d .note{margin:12px 16px 0;font-size:12px;color:#8E8E93;}
+.d .tabbar{margin-top:auto;height:84px;background:rgba(249,249,249,.94);border-top:.5px solid #C6C6C8;display:flex;align-items:flex-start;justify-content:space-around;padding-top:8px;}
+</style></head><body><div class='phone'>
+<div class="a d" style="display:flex">
+  <div class="nav">‹ 总览</div>
+  <div class="big">Navigation</div>
+  <div class="hero">共享元素 · 行标题 → 页面标题</div>
+  <div class="card"><div class="k">今日回复</div><div class="v">12</div></div>
+  <div class="p">点到的元素不先消失再重现：行标题原地放大成页面标题，原标题收为返回按钮；滚动时标题收入顶栏，返回时沿原路收回。</div>
+  <div class="note">新内容延后进场（≈ 共享元素移动过半后淡入） · 全程 &lt; 1s</div>
+  <div class="tabbar">
+    <div class="ti on"><div class="cap"></div><div class="ic">◈</div>总览</div>
+    <div class="ti"><div class="ic">✎</div>试答</div>
+    <div class="ti"><div class="ic">◉</div>模型</div>
+    <div class="ti"><div class="ic">⚙</div>设置</div>
+  </div>
+</div>
+</div></body></html>

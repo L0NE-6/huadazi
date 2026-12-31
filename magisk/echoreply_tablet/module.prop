@@ -1,0 +1,6 @@
+id=echoreply_tablet
+name=EchoReply 平板伪装
+version=1.0
+versionCode=1
+author=EchoReply
+description=通过 resetprop 把设备伪装成平板（ro.build.characteristics=tablet、EchoPad 型号、320 dpi）。仅脚本级属性伪造，部分检测仍会读取系统 API，效果取决于机型与系统版本。

@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{
+  --paper:#F3EEE1; --paperHigh:#FEFBF3; --ink:#1E2A25; --inkSoft:#55655D; --line:#D8CEB8;
+  --vermilion:#C4492E; --vermilionTint:#F5DCD2; --jade:#2E5A52; --jadeTint:#D9E7E1;
+  --gold:#A9812D; --muted:#7A8277; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:390px;height:844px;overflow:hidden;background:var(--paper);
+  font-family:"Noto Sans CJK SC","Noto Sans SC",sans-serif;color:var(--ink);}
+.page{position:relative;width:390px;height:844px;background:var(--paper);padding:22px 20px 0;}
+.eyebrow{font-family:"DejaVu Sans Mono",monospace;font-size:11px;letter-spacing:1.8px;color:var(--muted);}
+.h1{font-family:"Noto Serif CJK SC",serif;font-weight:700;font-size:30px;line-height:1.22;margin-top:8px;}
+.sub{font-size:12.5px;color:var(--inkSoft);margin-top:6px;}
+.card{background:var(--paperHigh);border:1px solid var(--line);border-radius:22px;padding:16px;}
+.row{display:flex;gap:10px;}
+.col{display:flex;flex-direction:column;}
+.grow{flex:1;min-width:0;}
+.num{font-family:"Noto Serif CJK SC",serif;font-weight:700;font-size:30px;}
+.label{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.small{font-size:12.5px;color:var(--inkSoft);}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink);}
+.pill.sel{background:var(--vermilion);border-color:var(--vermilion);color:#fff;}
+.btn{display:flex;align-items:center;justify-content:center;border-radius:16px;background:var(--vermilion);color:#fff;
+  font-size:15px;font-weight:600;height:52px;}
+.btn.out{background:transparent;color:var(--ink);border:1px solid var(--line);height:42px;font-size:13px;font-weight:500;}
+.dock{position:absolute;left:20px;right:20px;bottom:14px;height:58px;background:var(--ink);border-radius:30px;
+  display:flex;align-items:center;}
+.dock .it{flex:1;text-align:center;color:rgba(255,255,255,.55);font-size:12px;line-height:1.5;}
+.dock .it .g{font-size:15px;display:block;}
+.dock .it.on{color:#fff;}
+.dock .it.on .dot{width:4px;height:4px;border-radius:50%;background:var(--vermilion);margin:3px auto 0;}
+.stat3{display:flex;gap:10px;margin-top:12px;}
+.stat3 .card{flex:1;padding:12px;}
+.stat3 .num{font-size:22px;}
+.divider{height:1px;background:var(--line);margin:12px 0;}
+.sec{border:1px solid var(--line);border-radius:22px;background:var(--paperHigh);padding:15px 16px;margin-top:10px;
+  display:flex;align-items:center;justify-content:space-between;}
+.sec .t{font-size:15px;font-weight:600;}
+.sec .c{font-size:11.5px;color:var(--muted);margin-top:2px;}
+.sec .plus{color:var(--muted);font-size:18px;}
+.sw{width:40px;height:22px;border-radius:999px;background:var(--line);position:relative;flex:none;}
+.sw.on{background:var(--vermilion);}
+.sw:after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;}
+.sw.on:after{left:20px;}
+.swrow{display:flex;align-items:center;justify-content:space-between;padding:7px 0;font-size:14px;}
+.field{border:1px solid var(--line);border-radius:14px;background:var(--paperHigh);padding:10px 12px;font-size:14px;color:var(--ink);}
+.field .fl{font-size:11px;color:var(--muted);margin-bottom:2px;}
+.mono{font-family:"DejaVu Sans Mono",monospace;}
+</style></head>
+<body><div class="page"><div class="eyebrow">ECHOREPLY · 回声</div>
+<div class="h1">把想说的话，<br>先在这里回一遍。</div>
+<div class="sub">本地优先 · BYOK · 开源</div>
+<div style="margin-top:16px" class="card">
+  <div class="row" style="align-items:flex-end">
+    <div class="grow"><div class="num">12</div><div class="label">今日回复 / 次</div></div>
+    <div class="small">已配置模型<br><b>deepseek-chat</b></div>
+  </div>
+</div>
+<div class="stat3">
+  <div class="card"><div class="num">deepseek</div><div class="label">模型</div></div>
+  <div class="card"><div class="num">简洁</div><div class="label">语气</div></div>
+  <div class="card"><div class="num">3</div><div class="label">候选</div></div>
+</div>
+<div class="card" style="margin-top:10px">
+  <div style="font-size:14px;font-weight:600;margin-bottom:4px">当前方案</div>
+  <div class="small">人设：未设置　·　自动发送：关　·　生效范围：私聊</div>
+</div>
+<div class="row" style="margin-top:12px">
+  <div class="btn out grow">去试答 →</div><div class="btn out grow">配置模型 →</div><div class="btn out grow">打开设置 →</div>
+</div>
+<div class="card" style="margin-top:12px">
+  <div style="font-size:14px;font-weight:600">检查清单</div>
+  <div class="small" style="line-height:1.9">✓ 模型 Key 已配置<br>✓ 支持宿主 15 个<br>✓ 版本 1.4.0</div>
+</div>
+<div class="dock">
+  <div class="it on"><span class="g">◈</span>总览<div class="dot"></div></div>
+  <div class="it "><span class="g">✎</span>试答</div>
+  <div class="it "><span class="g">◉</span>模型</div>
+  <div class="it "><span class="g">⚙</span>设置</div>
+</div>
+</div></body></html>

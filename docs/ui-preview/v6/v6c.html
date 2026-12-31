@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{font-family:"Noto Sans CJK SC","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;}
+.phone{width:390px;height:844px;position:relative;overflow:hidden;}
+
+body{background:#0b0c0e;}
+.c{width:390px;height:844px;background:#0F1115;color:#E8ECF4;padding:20px 18px 0;position:relative;overflow:hidden;}
+.c h1{font-size:30px;font-weight:800;letter-spacing:-.4px;}
+.c .sub{font-size:13px;color:#8B93A7;margin-top:4px;}
+.c .tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:11px;color:#35D0BA;border:1px solid rgba(53,208,186,.4);background:rgba(53,208,186,.08);vertical-align:middle;}
+.c .card{margin-top:14px;background:#161A21;border:1px solid #232A35;border-radius:18px;padding:16px;}
+.c .big{font-size:44px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums;}
+.c .lbl{font-size:12.5px;color:#8B93A7;margin-top:2px;}
+.c .loader{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12.5px;color:#9B8CFF;}
+.c .spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(155,140,255,.25);border-top-color:#9B8CFF;animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.c .stream{font-size:14.5px;line-height:1.7;color:#DCE3F0;min-height:52px;}
+.c .caret{display:inline-block;width:2px;height:15px;background:#35D0BA;margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite;}
+@keyframes blink{50%{opacity:0}}
+.c .stream .dim{opacity:.35;}
+.c .row{display:flex;align-items:center;gap:12px;margin-top:10px;padding:14px 16px;border-radius:18px;background:#161A21;border:1px solid #232A35;}
+.c .row .ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:rgba(53,208,186,.12);color:#35D0BA;font-size:15px;}
+.c .row .t{font-size:14.5px;font-weight:600;}
+.c .row .s{font-size:12px;color:#8B93A7;margin-top:1px;}
+.c .row .ch{margin-left:auto;color:#5B6478;}
+.c .btn{margin-top:14px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14.5px;
+  background:linear-gradient(135deg,#35D0BA,#9B8CFF);color:#06121A;box-shadow:0 10px 26px -10px rgba(53,208,186,.6);}
+.c .nav{position:absolute;left:0;right:0;bottom:0;height:70px;background:#12151B;border-top:1px solid #232A35;display:flex;align-items:center;justify-content:space-around;padding-bottom:6px;}
+.c .ni{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#8B93A7;}
+.c .ni .p{width:48px;height:28px;border-radius:999px;display:grid;place-items:center;font-size:15px;}
+.c .ni.on{color:#35D0BA;font-weight:700;}
+.c .ni.on .p{background:rgba(53,208,186,.16);}
+</style></head><body>
+<div class="c">
+  <h1>EchoReply<span class="tag">v1.6.0</span></h1>
+  <div class="sub">动效与流式 · AI 回复逐字出现</div>
+  <div class="card">
+    <div class="big">12</div><div class="lbl">今日回复 / 次</div>
+    <div class="loader"><div class="spin"></div>生成中 · Agent 加载态</div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="stream">辛苦了，今天先好好休息吧。<span class="dim">明天再慢慢来。</span><span class="caret"></span></div>
+  </div>
+  <div class="row"><div class="ic">✎</div><div><div class="t">去试答</div><div class="s">流式生成 · 弹性入场</div></div><div class="ch">›</div></div>
+  <div class="row"><div class="ic">◉</div><div><div class="t">配置模型</div><div class="s">接口 / Key / 模型名</div></div><div class="ch">›</div></div>
+  <div class="row"><div class="ic">⚙</div><div><div class="t">打开设置</div><div class="s">回复风格 · 互动 · 数据</div></div><div class="ch">›</div></div>
+  <div class="btn">去试答</div>
+  <div class="nav">
+    <div class="ni on"><div class="p">◈</div>总览</div><div class="ni"><div class="p">✎</div>试答</div>
+    <div class="ni"><div class="p">◉</div>模型</div><div class="ni"><div class="p">⚙</div>设置</div>
+  </div>
+</div>
+</body></html>

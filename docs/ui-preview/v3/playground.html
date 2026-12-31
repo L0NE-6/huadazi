@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{color-scheme:dark;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:390px;height:844px;overflow:hidden;background:#000;}
+body{font-family:"Noto Sans CJK SC","Noto Sans SC",sans-serif;color:var(--md-on-surface);}
+#glass-canvas{position:fixed;inset:0;width:390px;height:844px;z-index:0;}
+.page{position:relative;z-index:1;width:390px;height:844px;padding:18px 16px 0;overflow:hidden;}
+.eyebrow{font-family:"DejaVu Sans Mono",monospace;font-size:11px;letter-spacing:1.2px;color:var(--md-primary);}
+.h1{font-size:26px;font-weight:700;line-height:1.25;margin-top:6px;}
+.sub{font-size:12px;color:var(--md-on-surface-variant);margin-top:4px;}
+.card{position:relative;border-radius:24px;border:1px solid rgba(255,255,255,.16);padding:16px;background:transparent;}
+.card>*{position:relative;z-index:1;}
+.row{display:flex;gap:10px;}
+.col{display:flex;flex-direction:column;}
+.grow{flex:1;min-width:0;}
+.num{font-size:32px;font-weight:700;line-height:1.1;}
+.label{font-size:12px;color:var(--md-on-surface-variant);margin-top:2px;}
+.small{font-size:12px;color:var(--md-on-surface-variant);}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:6px 12px;font-size:12px;}
+.pill.sel{background:var(--md-primary);color:var(--md-on-primary);}
+.pill.out{border:1px solid var(--md-outline-variant);color:var(--md-on-surface-variant);}
+.btn{display:flex;align-items:center;justify-content:center;border-radius:14px;height:40px;font-size:13px;font-weight:600;}
+.btn.pri{background:var(--md-primary);color:var(--md-on-primary);}
+.btn.out{border:1px solid var(--md-outline-variant);color:var(--md-on-surface);}
+.sw{width:44px;height:24px;border-radius:999px;background:var(--md-surface-container-highest);border:2px solid var(--md-outline);position:relative;flex:none;}
+.sw.on{background:var(--md-primary);border-color:var(--md-primary);}
+.sw:after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--md-outline);}
+.sw.on:after{left:20px;background:var(--md-on-primary);}
+.swrow{display:flex;align-items:center;justify-content:space-between;padding:7px 0;font-size:14px;}
+.field{border:1px solid var(--md-outline);border-radius:12px;padding:9px 12px;font-size:13.5px;}
+.field .fl{font-size:11px;color:var(--md-on-surface-variant);margin-bottom:2px;}
+.sec{display:flex;align-items:center;justify-content:space-between;border-radius:24px;border:1px solid rgba(255,255,255,.16);padding:14px 16px;margin-top:10px;}
+.sec .t{font-size:15px;font-weight:600;}
+.sec .c{font-size:11.5px;color:var(--md-on-surface-variant);margin-top:2px;}
+.sec .plus{color:var(--md-on-surface-variant);font-size:18px;}
+.dock{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;border-radius:28px;border:1px solid rgba(255,255,255,.18);display:flex;padding:6px;}
+.dock .it{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border-radius:22px;font-size:11px;color:var(--md-on-surface-variant);}
+.dock .it .g{font-size:17px;}
+.dock .it.on{background:var(--md-secondary-container);color:var(--md-on-secondary-container);}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.slider{height:4px;border-radius:2px;background:var(--md-surface-container-highest);margin:8px 0 4px;}
+.slider i{display:block;height:4px;border-radius:2px;background:var(--md-primary);}
+.avatar{width:36px;height:36px;border-radius:12px;background:var(--md-primary-container);color:var(--md-on-primary-container);display:grid;place-items:center;font-weight:700;font-size:14px;}
+</style></head>
+<body><canvas id="glass-canvas"></canvas><div class="page">
+<div class="eyebrow">TRY IT · 试一句</div>
+<div class="h1">对方说了什么？</div>
+<div class="sub">用你配置的模型，先试一句。</div>
+<div class="card" style="margin-top:14px" data-glass data-frost="0.4" data-radius="24">
+  <div class="fl" style="font-size:11px;color:var(--md-on-surface-variant)">对方说</div>
+  <div style="font-size:15px;margin-top:4px">今天好累啊，不想上班了……</div>
+</div>
+<div class="btn pri" style="margin-top:12px;height:48px;font-size:14px">生成 3 条回复 →</div>
+<div class="card" style="margin-top:12px;display:flex;gap:12px" data-glass data-frost="0.4" data-radius="24">
+  <div class="num" style="color:var(--md-primary);font-size:24px">01</div>
+  <div class="grow"><span class="pill sel">稳妥</span><div style="font-size:14px;margin-top:6px">辛苦了，今天先好好休息吧。</div><div class="small" style="color:var(--md-primary);margin-top:6px">复制</div></div>
+</div>
+<div class="card" style="margin-top:10px;display:flex;gap:12px" data-glass data-frost="0.4" data-radius="24">
+  <div class="num" style="color:var(--md-primary);font-size:24px">02</div>
+  <div class="grow"><span class="pill sel" style="background:var(--md-tertiary);color:var(--md-on-tertiary)">接住</span><div style="font-size:14px;margin-top:6px">听起来今天真的不太顺？</div><div class="small" style="color:var(--md-primary);margin-top:6px">复制</div></div>
+</div>
+<div class="card" style="margin-top:10px;display:flex;gap:12px" data-glass data-frost="0.4" data-radius="24">
+  <div class="num" style="color:var(--md-primary);font-size:24px">03</div>
+  <div class="grow"><span class="pill sel" style="background:var(--md-secondary);color:var(--md-on-secondary)">推进</span><div style="font-size:14px;margin-top:6px">那晚上想吃点什么放松一下？</div><div class="small" style="color:var(--md-primary);margin-top:6px">复制</div></div>
+</div>
+<div class="small" style="margin-top:10px;text-align:center">只在本机调用你配置的模型接口 · 不经过任何第三方服务器</div>
+<div class="dock" data-glass data-frost="0.15" data-refract-h="30" data-refract-a="14" data-disp="0.55" data-depth="0.45" data-radius="28"><div class="it"><span class="g">◈</span>总览</div><div class="it on"><span class="g">✎</span>试答</div><div class="it"><span class="g">◉</span>模型</div><div class="it"><span class="g">⚙</span>设置</div></div>
+</div>
+
+<script src="md3.js"></script>
+<script src="glass.js"></script>
+<script>
+  // 动态取色：Android 12+ 壁纸取色 → 这里用种子色模拟（竹青 #2E7D6B），深色主题
+  const scheme = MD3.generateScheme('#2E7D6B', { dark: true, variant: 'tonal' });
+  MD3.applyScheme(scheme);
+  if (window.Glass) Glass.syncTheme();
+  // 与 App 的 EchoBackdrop 对齐：surface + 淡色团（深色 0.16 / 浅色 0.10）
+  (function(){
+    const dark = true;
+    const k = dark ? 0.16 : 0.10;
+    const rgb = (h) => { h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; };
+    const mix = (a, b, t) => a.map((v,i) => Math.round(v + (b[i]-v)*t));
+    const unit = (c) => c.map(v => v/255);
+    const bg = rgb(scheme.surface);
+    Glass.state.scene.bg = unit(bg);
+    Glass.state.scene.c1 = unit(mix(bg, rgb(scheme.primary), k));
+    Glass.state.scene.c2 = unit(mix(bg, rgb(scheme.tertiary), k));
+    Glass.state.scene.c3 = unit(mix(bg, rgb(scheme.secondary), k));
+    document.documentElement.style.setProperty('--scene-bg', scheme.surface);
+    document.documentElement.style.setProperty('--scene-c1', scheme.primary);
+    document.documentElement.style.setProperty('--scene-c2', scheme.tertiary);
+    document.documentElement.style.setProperty('--scene-c3', scheme.secondary);
+  })();
+</script>
+</body></html>

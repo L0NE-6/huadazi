@@ -1,0 +1,6 @@
+id=echoreply_hide
+name=EchoReply 隐藏辅助
+version=1.0
+versionCode=1
+author=EchoReply
+description=把宿主应用移出 Magisk DenyList 以保证 Zygisk 注入，并把 ro.debuggable / ro.secure 修正为正式系统取值；深度隐藏需配合 Shamiko / HMA 等方案。

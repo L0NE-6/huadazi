@@ -1,0 +1,166 @@
+// EchoReply UI v3 — 液态玻璃 AGSL（Android 13+ RuntimeShader）
+//
+// 算法：
+//   1) 圆角矩形 SDF（sdRoundedRect）+ 梯度法线（gradSdRoundedRect）+ circleMap
+//   2) 只在边缘 refractionHeight 宽的带内折射：d = circleMap(1 - edge / h) * refractionAmount
+//   3) 法线与「指向中心」向量按 depthEffect 混合 → 透镜厚度感
+//   4) 色散：参考实现的红/橙/黄/绿/青/蓝/紫 7 次分通道采样（权重归一化）
+//   5) frost：12 点环形采样做磨砂模糊；highlight：边缘高光（顶光更亮）；tint：着色
+//
+// 入口：half4 main(float2 coord)
+// 输入：content —— 本图层内容（RenderEffect.createRuntimeShaderEffect(shader, "content") 绑定）
+
+uniform shader content;
+uniform float2 size;               // 图层尺寸（px）
+uniform float4 cornerRadii;        // 四角圆角 (tl, tr, bl, br)
+uniform float refractionHeight;    // 折射带宽度（px）
+uniform float refractionAmount;    // 折射位移（px）
+uniform float depthEffect;         // 0..1 深度（法线向中心混合）
+uniform float chromaticAberration; // 0..1 色散
+uniform float frost;               // 0..1 磨砂（0 液态 · 0.5 混合 · 1 磨砂）
+uniform float highlight;           // 0..1 边缘高光
+uniform float4 tint;               // rgb + alpha 着色
+
+// 按所在象限取圆角半径。centered 以图层中心为原点，y 轴向下。
+float radiusAt(float2 centered, float4 radii) {
+    if (centered.x >= 0.0) {
+        if (centered.y <= 0.0) {
+            return radii.y; // top-right
+        }
+        return radii.w;     // bottom-right
+    }
+    if (centered.y <= 0.0) {
+        return radii.x;     // top-left
+    }
+    return radii.z;         // bottom-left
+}
+
+// 圆角矩形有符号距离场：< 0 在内部。
+float sdRoundedRect(float2 p, float2 halfSize, float radius) {
+    float2 q = abs(p) - (halfSize - float2(radius));
+    float outside = length(max(q, float2(0.0))) - radius;
+    float inside = min(max(q.x, q.y), 0.0);
+    return outside + inside;
+}
+
+// SDF 梯度（指向外侧的法线方向）。
+float2 gradSdRoundedRect(float2 p, float2 halfSize, float radius) {
+    float2 q = abs(p) - (halfSize - float2(radius));
+    float2 s = float2(p.x < 0.0 ? -1.0 : 1.0, p.y < 0.0 ? -1.0 : 1.0);
+    if (q.x >= 0.0 || q.y >= 0.0) {
+        float2 m = max(q, float2(0.0));
+        return s * normalize(m + float2(1e-5));
+    }
+    if (q.x > q.y) {
+        return float2(s.x, 0.0);
+    }
+    return float2(0.0, s.y);
+}
+
+// 圆映射：靠近边缘（x → 1）时位移迅速增大。
+float circleMap(float x) {
+    float cx = clamp(x, -1.0, 1.0);
+    return 1.0 - sqrt(max(0.0, 1.0 - cx * cx));
+}
+
+half4 main(float2 coord) {
+    if (size.x <= 0.0 || size.y <= 0.0) {
+        return half4(0.0);
+    }
+
+    float2 halfSize = size * 0.5;
+    float2 centeredCoord = coord - halfSize;
+    float maxRadius = min(halfSize.x, halfSize.y);
+    float radius = clamp(radiusAt(centeredCoord, cornerRadii), 0.0, maxRadius);
+
+    float sd = sdRoundedRect(centeredCoord, halfSize, radius);
+    if (sd > 1.0) {
+        return half4(0.0);
+    }
+
+    float edge = max(-sd, 0.0);
+    float band = max(refractionHeight, 0.001);
+    float amount = max(refractionAmount, 0.0);
+    float depth = clamp(depthEffect, 0.0, 1.0);
+    float frostAmt = clamp(frost, 0.0, 1.0);
+    float highlightAmt = clamp(highlight, 0.0, 1.0);
+    float dispAmt = max(chromaticAberration, 0.0);
+    float tintAlpha = clamp(tint.a, 0.0, 1.0);
+
+    // 中心区（edge >= refractionHeight）不折射，直接取原坐标。
+    bool inBand = edge < band;
+    float2 refractedCoord = coord;
+    float2 grad = float2(0.0, 1.0);
+    float2 dispersedCoord = float2(0.0);
+
+    if (inBand) {
+        float f = clamp(1.0 - edge / band, 0.0, 1.0);
+        float d = circleMap(f) * amount;
+        float gradRadius = min(radius * 1.5, maxRadius);
+        float2 gradRaw = gradSdRoundedRect(centeredCoord, halfSize, gradRadius)
+            + depth * normalize(centeredCoord + float2(1e-4));
+        grad = normalize(gradRaw + float2(1e-5));
+        refractedCoord = coord + d * grad;
+        float denom = max(halfSize.x * halfSize.y, 1.0);
+        float dispersionIntensity = dispAmt * ((centeredCoord.x * centeredCoord.y) / denom);
+        dispersedCoord = d * grad * dispersionIntensity;
+    }
+
+    float3 c3 = float3(0.0);
+    if (inBand && dispAmt > 0.001) {
+        // 7 次分通道采样：红 / 橙 / 黄 / 绿 / 青 / 蓝 / 紫（各通道权重归一化为 1）。
+        half4 sRed = content.eval(refractedCoord + dispersedCoord);
+        c3.r += float(sRed.r) / 3.5;
+
+        half4 sOrange = content.eval(refractedCoord + dispersedCoord * (2.0 / 3.0));
+        c3.r += float(sOrange.r) / 3.5;
+        c3.g += float(sOrange.g) / 7.0;
+
+        half4 sYellow = content.eval(refractedCoord + dispersedCoord * (1.0 / 3.0));
+        c3.r += float(sYellow.r) / 3.5;
+        c3.g += float(sYellow.g) / 3.5;
+
+        half4 sGreen = content.eval(refractedCoord);
+        c3.g += float(sGreen.g) / 3.5;
+
+        half4 sCyan = content.eval(refractedCoord - dispersedCoord * (1.0 / 3.0));
+        c3.g += float(sCyan.g) / 3.5;
+        c3.b += float(sCyan.b) / 3.0;
+
+        half4 sBlue = content.eval(refractedCoord - dispersedCoord * (2.0 / 3.0));
+        c3.b += float(sBlue.b) / 3.0;
+
+        half4 sPurple = content.eval(refractedCoord - dispersedCoord);
+        c3.r += float(sPurple.r) / 7.0;
+        c3.b += float(sPurple.b) / 3.0;
+    } else {
+        half4 base = content.eval(refractedCoord);
+        c3 = float3(float(base.r), float(base.g), float(base.b));
+    }
+
+    // 12 点环形磨砂模糊（采样半径 6 + frost * 26）。
+    if (frostAmt > 0.001) {
+        float3 acc = float3(0.0);
+        float blurRadius = 6.0 + frostAmt * 26.0;
+        for (int i = 0; i < 12; i++) {
+            float fi = float(i);
+            float angle = fi * 0.5235988; // π / 6
+            float rr = blurRadius * (0.35 + 0.65 * fract(fi * 0.3819));
+            float2 offset = float2(cos(angle), sin(angle)) * rr;
+            half4 smp = content.eval(coord + offset);
+            acc += float3(float(smp.r), float(smp.g), float(smp.b));
+        }
+        float3 blurred = acc / 12.0;
+        c3 = c3 * (1.0 - frostAmt) + blurred * frostAmt;
+    }
+
+    // tint 着色（等价于 mix(col.rgb, tint.rgb, tint.a)）。
+    c3 = c3 * (1.0 - tintAlpha) + tint.rgb * tintAlpha;
+
+    // 边缘高光：rim 贴边最强，顶光（grad.y > 0）更亮。
+    float rim = smoothstep(2.6, 0.0, edge) * highlightAmt;
+    float topLight = clamp(0.35 + 0.65 * max(grad.y, 0.0), 0.0, 1.0);
+    c3 += float3(1.0) * rim * (0.18 + 0.5 * topLight);
+
+    return half4(half(c3.r), half(c3.g), half(c3.b), half(1.0));
+}

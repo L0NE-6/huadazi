@@ -1,0 +1,57 @@
+name: CI
+
+# 触发：任意分支 push 与 Pull Request
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Unit tests, debug APK & provenance check
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # 安装 Android 命令行工具并接受许可证；platforms;android-36 对应 compileSdk = 36。
+      # 其余缺失组件（如 build-tools）由 AGP 在许可证已接受的前提下自动安装。
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-36 platform-tools'
+
+      # 仓库没有 Gradle Wrapper：由 setup-gradle 安装指定版本 Gradle 并提供 `gradle` 命令，
+      # 同时启用构建缓存。版本与本地开发环境保持一致（Gradle 9.8.2）。
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.8.2'
+
+      - name: Unit tests & assemble debug APK
+        run: gradle :core:config:test :core:prompt:test :core:engine:test :core:data:testDebugUnitTest :hook:common:testDebugUnitTest :hook:wechat:testDebugUnitTest :app:assembleDebug
+
+      - name: Provenance check
+        run: python3 scripts/provenance_check.py
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: echoreply-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: warn
+          retention-days: 7

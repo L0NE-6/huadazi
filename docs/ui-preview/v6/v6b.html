@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{font-family:"Noto Sans CJK SC","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;}
+.phone{width:390px;height:844px;position:relative;overflow:hidden;}
+
+body{background:#0b0c0e;}
+.b{width:390px;height:844px;position:relative;overflow:hidden;color:#EAF2FF;
+  background:radial-gradient(120% 80% at 15% 10%, #17325e 0%, #0a1024 45%, #05070F 100%);}
+.b .blob{position:absolute;border-radius:50%;filter:blur(46px);opacity:.75;}
+.b .b1{width:300px;height:300px;left:-80px;top:-40px;background:#1c6dff;}
+.b .b2{width:260px;height:260px;right:-70px;top:180px;background:#7a4dff;}
+.b .b3{width:280px;height:280px;left:40px;bottom:-80px;background:#0fa7b8;}
+.b .wrap{position:relative;padding:20px 18px 0;}
+.b h1{font-size:30px;font-weight:800;letter-spacing:-.4px;}
+.b .sub{font-size:13px;color:#9FB2D4;margin-top:4px;}
+.b .pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:999px;font-size:12px;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);}
+.b .dot{width:7px;height:7px;border-radius:50%;background:#5CE1FF;box-shadow:0 0 10px #5CE1FF;}
+.b .ringwrap{position:relative;width:190px;height:190px;margin:14px auto 0;display:grid;place-items:center;}
+.b .ring{position:absolute;inset:0;border-radius:50%;padding:10px;
+  background:conic-gradient(from 200deg,#5CE1FF,#A78BFF,#FF6EB4,#5CE1FF);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:blur(.3px);}
+.b .ring2{position:absolute;inset:10px;border-radius:50%;border:1px solid rgba(255,255,255,.18);}
+.b .ringnum{font-size:52px;font-weight:800;letter-spacing:-1.5px;text-shadow:0 0 24px rgba(92,225,255,.45);}
+.b .ringlbl{font-size:12px;color:#9FB2D4;margin-top:-4px;}
+.b .glass{margin-top:14px;border-radius:28px;padding:16px;position:relative;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);
+  box-shadow:0 6px 24px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.12);}
+.b .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px;}
+.b .g3 .glass{margin-top:0;padding:14px;border-radius:24px;}
+.b .gv{font-size:18px;font-weight:800;}
+.b .gl{font-size:11.5px;color:#A9BCDD;margin-top:2px;}
+.b .row{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;}
+.b .row+.row{border-top:1px solid rgba(255,255,255,.12);}
+.b .row .val{margin-left:auto;color:#A9BCDD;font-size:13px;}
+.b .btns{display:flex;gap:10px;margin-top:14px;}
+.b .btn{flex:1;height:46px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;}
+.b .btn.pri{background:linear-gradient(135deg,#5CE1FF,#A78BFF);color:#06121F;box-shadow:0 8px 24px -8px rgba(92,225,255,.7), inset 0 1px 0 rgba(255,255,255,.6);}
+.b .btn.sec{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(12px);color:#EAF2FF;}
+.b .nav{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);
+  box-shadow:0 8px 26px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.5);}
+.b .nav .ni{height:44px;min-width:44px;padding:0 12px;border-radius:999px;display:flex;align-items:center;gap:6px;font-size:12.5px;color:#C6D5EE;white-space:nowrap;}
+.b .nav .ni.on{background:rgba(92,225,255,.22);color:#fff;font-weight:700;box-shadow:inset 0 0 0 1px rgba(92,225,255,.5);}
+.b .nav .ni span{font-size:16px;}
+</style></head><body>
+<div class="b">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <h1>EchoReply</h1>
+    <div class="sub">液态玻璃 · 景深与折射</div>
+    <div class="pill"><span class="dot"></span>已就绪 · 今日 12 次</div>
+    <div class="ringwrap">
+      <div class="ring"></div><div class="ring2"></div>
+      <div style="text-align:center"><div class="ringnum">12</div><div class="ringlbl">今日回复</div></div>
+    </div>
+    <div class="g3">
+      <div class="glass"><div class="gv">deepseek</div><div class="gl">模型</div></div>
+      <div class="glass"><div class="gv">简洁</div><div class="gl">语气</div></div>
+      <div class="glass"><div class="gv">3</div><div class="gl">候选</div></div>
+    </div>
+    <div class="glass">
+      <div class="row"><div>人设</div><div class="val">未设置</div></div>
+      <div class="row"><div>自动发送</div><div class="val">关</div></div>
+      <div class="row"><div>生效范围</div><div class="val">私聊</div></div>
+    </div>
+    <div class="btns"><div class="btn pri">去试答</div><div class="btn sec">配置模型</div></div>
+  </div>
+  <div class="nav"><div class="ni on"><span>◈</span>总览</div><div class="ni"><span>✎</span></div><div class="ni"><span>◉</span></div><div class="ni"><span>⚙</span></div></div>
+</div>
+</body></html>

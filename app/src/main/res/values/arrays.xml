@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="xposed_scope">
+        <item>com.tencent.mm</item>
+        <item>com.tencent.mobileqq</item>
+        <item>com.tencent.wework</item>
+        <item>com.immomo.momo</item>
+        <item>com.ss.android.ugc.aweme</item>
+        <item>com.ss.android.ugc.aweme.lite</item>
+        <item>cn.soulapp.android</item>
+        <item>com.xingin.xhs</item>
+        <item>com.p1.mobile.putong</item>
+        <item>com.kmxs.reader</item>
+        <item>com.dragon.read</item>
+        <item>com.xs.fm</item>
+        <item>com.zhihu.vip.android</item>
+        <item>com.duolingo</item>
+        <item>com.phoenix.read</item>
+    </string-array>
+</resources>

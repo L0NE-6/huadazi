@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 整体缩到自适应图标安全区（66dp 直径）内 -->
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.70" android:scaleY="0.70">
+        <!-- 上：白气泡（尾巴朝右下） -->
+        <path
+            android:pathData="M31,26h14a11,11 0 0 1 11,11v4a11,11 0 0 1 -11,11h-14a11,11 0 0 1 -11,-11v-4a11,11 0 0 1 11,-11z"
+            android:fillColor="#FFFFFFFF" />
+        <path
+            android:pathData="M40,51 L49,59 L47,51 Z"
+            android:fillColor="#FFFFFFFF" />
+        <!-- 上气泡：两个点 -->
+        <path
+            android:pathData="M34,39m-2.5,0a2.5,2.5 0 1,1 5,0a2.5,2.5 0 1,1 -5,0"
+            android:fillColor="#FF5B21B6" />
+        <path
+            android:pathData="M42,39m-2.5,0a2.5,2.5 0 1,1 5,0a2.5,2.5 0 1,1 -5,0"
+            android:fillColor="#FF5B21B6" />
+        <!-- 下：浅紫气泡（尾巴朝左下） -->
+        <path
+            android:pathData="M61,56h14a11,11 0 0 1 11,11v4a11,11 0 0 1 -11,11h-14a11,11 0 0 1 -11,-11v-4a11,11 0 0 1 11,-11z"
+            android:fillColor="#FFC4B5FD" />
+        <path
+            android:pathData="M59,81 L57,89 L66,81 Z"
+            android:fillColor="#FFC4B5FD" />
+        <!-- 下气泡：两个点 -->
+        <path
+            android:pathData="M64,69m-2.5,0a2.5,2.5 0 1,1 5,0a2.5,2.5 0 1,1 -5,0"
+            android:fillColor="#FF3B1D7A" />
+        <path
+            android:pathData="M72,69m-2.5,0a2.5,2.5 0 1,1 5,0a2.5,2.5 0 1,1 -5,0"
+            android:fillColor="#FF3B1D7A" />
+        <!-- 两条环带：首尾相衔成环 -->
+        <path
+            android:pathData="M46,52 C52,46 58,44 64,46"
+            android:strokeColor="#E6FFFFFF"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round"
+            android:fillColor="#00000000" />
+        <path
+            android:pathData="M58,60 C52,66 46,68 40,66"
+            android:strokeColor="#E6FFFFFF"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round"
+            android:fillColor="#00000000" />
+    </group>
+</vector>

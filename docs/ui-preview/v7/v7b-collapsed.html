@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{font-family:"Noto Sans CJK SC","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;}
+.phone{width:390px;height:844px;position:relative;overflow:hidden;}
+
+body{background:#0b0c0e;}
+.b{background:#F5F5F7;color:#111;height:100%;position:relative;overflow:hidden;}
+.b .hero{padding:54px 20px 18px;background:#F5F5F7;}
+.b .hero h1{font-size:30px;font-weight:800;letter-spacing:-.5px;}
+.b .hero p{font-size:14px;color:#6E6E73;margin-top:6px;line-height:1.5;}
+.b .cards{padding:0 16px 120px;display:flex;flex-direction:column;gap:10px;}
+.b .c{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04);}
+.b .c .k{font-size:13px;color:#6E6E73;}
+.b .c .v{font-size:24px;font-weight:800;margin-top:2px;}
+.b .c .t{font-size:16px;font-weight:700;}
+.b .c .s{font-size:13px;color:#6E6E73;margin-top:3px;line-height:1.5;}
+/* 完整底栏 */
+.b .bar{position:absolute;left:21px;right:21px;bottom:22px;height:62px;border-radius:999px;display:flex;align-items:center;padding:4px;
+  background:rgba(255,255,255,.82);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
+  border:.5px solid rgba(0,0,0,.08);box-shadow:0 10px 30px rgba(0,0,0,.14);}
+.b .bar .it{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;color:#8E8E93;}
+.b .bar .it .g{font-size:20px;}
+.b .bar .it.on{color:#0A84FF;font-weight:700;}
+/* 收起小胶囊（居中，仅当前项） */
+.b .cap{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);height:44px;padding:0 14px;border-radius:999px;display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.86);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
+  border:.5px solid rgba(0,0,0,.08);box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:13px;font-weight:700;color:#0A84FF;}
+.b .cap .g{font-size:20px;}
+.b .strip{position:absolute;left:0;right:0;top:0;height:4px;background:#F5F5F7;}
+.b .hint{position:absolute;left:0;right:0;bottom:100px;text-align:center;font-size:12px;color:#8E8E93;}
+</style></head><body><div class='phone'>
+<div class="b">
+  <div class="hero" style="padding-top:30px"><h1>EchoReply</h1><p>向下滚动 &gt; 8px → 底栏收成屏幕正中的小胶囊</p></div>
+  <div class="cards">
+    <div class="c"><div class="t">向下阅读时收起</div><div class="s">底栏收拢为屏幕正中的小胶囊，仅保留当前项（图标 + 名称）。</div></div>
+    <div class="c"><div class="t">需要时再展开</div><div class="s">向上滚动超过 8px、回到顶部附近，或轻点胶囊，底栏恢复完整形态。</div></div>
+    <div class="c"><div class="t">避免来回抖动</div><div class="s">忽略轻微抖动与程序跳转；每次收/展都等动画完成后，再响应反方向。</div></div>
+    <div class="c"><div class="t">无点击高亮</div><div class="s">关闭默认点击高亮，hover 只在鼠标设备生效。</div></div>
+    <div class="c"><div class="t">Safari 取色</div><div class="s">顶边同色细条 + 底栏毛玻璃画在内层，不留灰带。</div></div>
+    <div class="c"><div class="t">PWA</div><div class="s">manifest · 图标 · standalone · theme-color。</div></div>
+  </div>
+  <div class="hint">向下滚动（收起态）</div>
+  <div class="cap"><span class="g">◈</span>总览</div>
+</div>
+</div></body></html>
