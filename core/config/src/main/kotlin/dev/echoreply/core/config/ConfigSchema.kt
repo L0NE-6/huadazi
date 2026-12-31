@@ -13,6 +13,14 @@ data class ModelConfig(
     val temperature: Double = 0.7,
     val maxTokens: Int = 700,
     val stream: Boolean = true,
+    /** 自定义模型 API（自定义提供商）开关：true 时表示使用下面的 provider 字段。 */
+    val customApi: Boolean = false,
+    /** 自定义提供商 ID（小写字母开头，唯一标识，用于派生凭据名）。 */
+    val providerId: String = "",
+    /** 自定义提供商显示名称。 */
+    val providerName: String = "",
+    /** 模型目录：该提供商下可选的模型 ID 列表（勾选/手动添加/「获取可用模型」）。 */
+    val catalog: List<String> = emptyList(),
 )
 
 @Serializable

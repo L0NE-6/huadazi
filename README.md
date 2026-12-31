@@ -248,6 +248,7 @@ flowchart TB
 
 - 支持三类协议，按接口地址自动识别：**OpenAI 兼容**（`/v1/chat/completions`）、**Anthropic**（`/v1/messages`）、**Gemini**（`generateContent`）
 - 内置 14 个服务商预设（DeepSeek / 通义千问 / Kimi / OpenAI / Claude / Gemini / 智谱 / 豆包 / 硅基流动 等）
+- **自定义模型 API**：模型页切到「自定义模型 API」→ 填 Provider ID / 显示名称 / API 地址 / API 协议（OpenAI Chat Completions · Anthropic Messages · Gemini generateContent）/ API 密钥 → 点「获取可用模型」拉取目录（`/models`）→ 勾选要用的模型或手动「添加模型」→ 保存；目录外 ID 也可直接填写
 - 视觉（识图）与语音（ASR）可在模型页单独配置；语音走 OpenAI 兼容 `/audio/transcriptions`
 - 可选：自建 `relay/server.mjs` 作为统一代理 / 备份 / 历史同步 / 远程协助服务端（Node.js，无第三方依赖）
 
